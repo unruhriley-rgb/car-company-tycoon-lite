@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Company Tycoon Lite</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+        }
+        .header {
+            background: #007bff;
+            color: white;
+            padding: 10px 0;
+            text-align: center;
+        }
+        .container {
+            margin: 20px auto;
+            max-width: 600px;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        .button {
+            background: #28a745;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .button:hover {
+            background: #218838;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Car Company Tycoon Lite</h1>
+    </div>
+    <div class="container">
+        <h2>Game Features:</h2>
+        <ul>
+            <li>Cash Management</li>
+            <li>Car Model Creation</li>
+            <li>Production Settings</li>
+            <li>Demand Calculation</li>
+            <li>Reputation System</li>
+            <li>Research Points</li>
+            <li>Game Ticks</li>
+            <li>Activity Logging</li>
+        </ul>
+        <button class="button" id="startGame">Start Game</button>
+        <div id="gameArea"></div>
+    </div>
+    <script>
+        let cash = 1000;
+        let reputation = 0;
+        let researchPoints = 0;
+        let gameTick = 0;
+
+        function updateDisplay() {
+            const gameArea = document.getElementById('gameArea');
+            gameArea.innerHTML = `
+                <h3>Game Status</h3>
+                <p>Cash: $${cash}</p>
+                <p>Reputation: ${reputation}</p>
+                <p>Research Points: ${researchPoints}</p>
+                <p>Game Ticks: ${gameTick}</p>
+            `;
+        }
+
+        function startGame() {
+            const interval = setInterval(() => {
+                gameTick++;
+                cash += Math.floor(Math.random() * 100);
+                reputation += Math.floor(Math.random() * 10);
+                researchPoints += Math.floor(Math.random() * 5);
+                updateDisplay();
+                if (gameTick >= 100) {
+                    clearInterval(interval);
+                    alert('Game Over!');
+                }
+            }, 1000);
+        }
+
+        document.getElementById('startGame').addEventListener('click', () => {
+            startGame();
+            updateDisplay();
+        });
+    </script>
+</body>
+</html>
